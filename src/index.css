@@ -1,0 +1,251 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-display: 'Barlow Condensed', system-ui, sans-serif;
+    --font-sans: 'Inter', 'Noto Sans Tamil', system-ui, sans-serif;
+    --molten-orange: #ff5e1a;
+    --molten-gold: #f59e0b;
+    --molten-amber: #ffb800;
+    --bg-void: #060608;
+    --bg-charcoal: #111216;
+    --bg-iron: #181a20;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--bg-void);
+    color: #f4f4f5;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+    letter-spacing: 0.02em;
+  }
+}
+
+/* Custom molten scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #060608;
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #ff5e1a, #f59e0b);
+  border-radius: 3px;
+}
+
+/* Molten text gradient & glow utilities */
+.text-molten {
+  background: linear-gradient(135deg, #fff3d6 0%, #ffb800 35%, #ff5e1a 80%, #d93800 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.glow-molten {
+  box-shadow: 0 0 30px rgba(255, 94, 26, 0.28), 0 0 70px rgba(245, 158, 11, 0.14);
+}
+
+.rim-light-card {
+  position: relative;
+  background: linear-gradient(145deg, rgba(24, 26, 32, 0.92), rgba(10, 11, 14, 0.96));
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.rim-light-card::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(135deg, rgba(255, 94, 26, 0.55), rgba(245, 158, 11, 0.15) 45%, rgba(255, 255, 255, 0.04) 100%);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+/* Ember pulse animation */
+@keyframes emberPulse {
+  0%, 100% {
+    opacity: 0.6;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+}
+
+.animate-ember {
+  animation: emberPulse 3.2s ease-in-out infinite;
+}
+
+@keyframes coachBreathe {
+  0%, 100% {
+    transform: translateY(0px) scale(1);
+  }
+  50% {
+    transform: translateY(-8px) scale(1.032);
+  }
+}
+
+.animate-coach-breathe {
+  animation: coachBreathe 3.6s ease-in-out infinite;
+}
+
+@keyframes coachSway {
+  0%, 100% {
+    transform: rotate(-1.5deg) translateX(-5px);
+  }
+  50% {
+    transform: rotate(1.5deg) translateX(5px);
+  }
+}
+
+.animate-coach-sway {
+  animation: coachSway 5.4s ease-in-out infinite;
+}
+
+@keyframes coachRise {
+  0% {
+    opacity: 0;
+    transform: translateY(60px) scale(0.92);
+    filter: blur(8px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0px) scale(1);
+    filter: blur(0px);
+  }
+}
+
+.animate-coach-rise {
+  animation: coachRise 1.25s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes rimPulse {
+  0%, 100% {
+    filter: drop-shadow(0 0 4px rgba(255, 94, 26, 0.85)) drop-shadow(0 0 10px rgba(255, 130, 20, 0.45));
+  }
+  50% {
+    filter: drop-shadow(0 0 7px rgba(255, 165, 30, 1)) drop-shadow(0 0 18px rgba(255, 94, 26, 0.78));
+  }
+}
+
+.animate-rim-pulse {
+  animation: rimPulse 2.8s ease-in-out infinite;
+}
+
+@keyframes lightSweep {
+  0% {
+    transform: translateX(-120%) skewX(-20deg);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.7;
+  }
+  80% {
+    opacity: 0.7;
+  }
+  100% {
+    transform: translateX(160%) skewX(-20deg);
+    opacity: 0;
+  }
+}
+
+.animate-light-sweep {
+  animation: lightSweep 4.2s ease-in-out infinite;
+}
+
+@keyframes cardFloat {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+.animate-card-float {
+  animation: cardFloat 4.4s ease-in-out infinite;
+}
+
+@keyframes medalSwing {
+  0%, 100% {
+    transform: rotate(-8deg);
+  }
+  50% {
+    transform: rotate(8deg);
+  }
+}
+
+.animate-medal-swing {
+  transform-origin: top center;
+  animation: medalSwing 2.6s ease-in-out infinite;
+}
+
+@keyframes confettiFall {
+  0% {
+    opacity: 1;
+    transform: translate(0, 0) rotate(0deg) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--tx, 40px), var(--ty, -90px)) rotate(var(--rot, 240deg)) scale(0.4);
+  }
+}
+
+.animate-confetti {
+  animation: confettiFall 1.15s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes rimSweep {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-rim-sweep {
+  animation: rimSweep 7s linear infinite;
+}
+
+@keyframes smokeDrift {
+  0%, 100% {
+    transform: translateX(-4%) translateY(0px) scale(1);
+    opacity: 0.35;
+  }
+  50% {
+    transform: translateX(4%) translateY(-8px) scale(1.08);
+    opacity: 0.55;
+  }
+}
+
+.animate-smoke-drift {
+  animation: smokeDrift 6.5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-ember,
+  .animate-coach-breathe,
+  .animate-coach-sway,
+  .animate-coach-rise,
+  .animate-rim-pulse,
+  .animate-light-sweep,
+  .animate-card-float,
+  .animate-medal-swing,
+  .animate-confetti,
+  .animate-rim-sweep,
+  .animate-smoke-drift {
+    animation: none;
+  }
+  html {
+    scroll-behavior: auto !important;
+  }
+}
